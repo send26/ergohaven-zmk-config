@@ -251,8 +251,10 @@
 /* я */
 #define RU_CYRILLIC_YA (ZMK_HID_USAGE(HID_USAGE_KEY, HID_USAGE_KEY_KEYBOARD_Z))
 
-/* ё */
-#define RU_CYRILLIC_IO (ZMK_HID_USAGE(HID_USAGE_KEY, HID_USAGE_KEY_KEYBOARD_GRAVE_ACCENT_AND_TILDE))
+/* ё — Mac Russian (com.apple.keylayout.Russian) puts ё on \.
+ * Grave is ] on that layout; Russian – PC puts ё on grave instead.
+ */
+#define RU_CYRILLIC_IO (ZMK_HID_USAGE(HID_USAGE_KEY, HID_USAGE_KEY_KEYBOARD_BACKSLASH_AND_PIPE))
 
 /* ₽ */
 #define RU_RUBLE (RA(ZMK_HID_USAGE(HID_USAGE_KEY, HID_USAGE_KEY_KEYBOARD_8_AND_ASTERISK)))

@@ -3,7 +3,8 @@
  *
  * Horizon (host set Raw HID 0xB0 = 1): left Alt + numpad digits. OEM codes
  * 32–126 match on CP437 and CP866, so the Windows layout does not matter.
- * № and ё use a leading zero (Windows-1251: Alt+0185 / Alt+0184).
+ * №, ё, «, » and — use a leading zero
+ * (Windows-1251: Alt+0185 / Alt+0184 / Alt+0171 / Alt+0187 / Alt+0151).
  * 15 ms between digits so a remote session does not merge them.
  * Explicit modifiers are released for the sequence and restored after.
  *
@@ -92,6 +93,11 @@ static const struct sym_def sym_glyphs[SYM_GLYPH_COUNT] = {
     /* Windows-1251, leading zero. Russian guest only. */
     [SYM_NUMERO] = {0, 4, {0, 1, 8, 5}},
     [SYM_IO] = {0, 4, {0, 1, 8, 4}},
+    /* «, » and em dash. No US scancode, so Mac asks the host for Unicode. */
+    [SYM_LAQUO] = {0, 4, {0, 1, 7, 1}},
+    [SYM_RAQUO] = {0, 4, {0, 1, 8, 7}},
+    /* U+2014. 0x97 in both Windows-1251 and Windows-1252. */
+    [SYM_EMDASH] = {0, 4, {0, 1, 5, 1}},
 };
 
 static const uint32_t kp_digit[] = {

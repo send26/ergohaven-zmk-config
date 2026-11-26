@@ -39,4 +39,7 @@
 #define SYM_EXCL 32
 #define SYM_NUMERO 33
 #define SYM_IO 34
-#define SYM_GLYPH_COUNT 35
+#define SYM_LAQUO 35
+#define SYM_RAQUO 36
+#define SYM_EMDASH 37
+#define SYM_GLYPH_COUNT 38

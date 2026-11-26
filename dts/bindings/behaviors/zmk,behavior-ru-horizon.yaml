@@ -1,0 +1,11 @@
+# Copyright (c) 2026
+# SPDX-License-Identifier: MIT
+
+description: |
+  Russian letter as the US scancode of its JCUKEN position. Mac and Windows
+  map it, so the guest layout decides Latin or Cyrillic. In Horizon, ё
+  (backslash on Mac Russian) is sent as grave.
+
+compatible: "zmk,behavior-ru-horizon"
+
+include: one_param.yaml

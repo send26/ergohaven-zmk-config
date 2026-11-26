@@ -7,6 +7,7 @@
 #include <zephyr/logging/log.h>
 
 #include "hid_cmd.h"
+#include "horizon_mode.h"
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
@@ -94,6 +95,13 @@ static int raw_hid_received_event_listener(const zmk_event_t *eh) {
 
     target = event->data[at + 1];
     if (target != LAYER_EN && target != LAYER_RU) {
+        return ZMK_EV_EVENT_BUBBLE;
+    }
+
+    /* E+R owns the layer while Horizon is frontmost. A host echo of Alt+Shift
+     * would undo the layer chosen above and leave the э key on QUESTION.
+     */
+    if (zmk_horizon_active()) {
         return ZMK_EV_EVENT_BUBBLE;
     }
 

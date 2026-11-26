@@ -5,5 +5,28 @@
             #binding-cells = <1>;
             display-name = "Symbol";
         };
+
+        /*
+         * D on sym / sym_ru. One tap is "-", a second tap before this term is
+         * "—". The term matches hml_sym_minus: hold-tap stamps the dance with
+         * the key-down time, so a shorter term drops a tap that is released
+         * just before the hold decision.
+         */
+        td_minus: td_minus {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&sym SYM_MINUS>, <&sym SYM_EMDASH>;
+        };
+
+        /* Hold is Left Shift, same as the other symbol home-row keys. */
+        hml_sym_minus: hml_sym_minus {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&td_minus>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+        };
     };
 };
